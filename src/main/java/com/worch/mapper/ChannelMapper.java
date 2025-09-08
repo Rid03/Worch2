@@ -4,10 +4,11 @@ package com.worch.mapper;
 import com.worch.model.dto.response.ChannelResponseDto;
 import com.worch.model.entity.Channel;
 import org.mapstruct.Mapper;
+import org.mapstruct.ReportingPolicy;
 
 import java.util.List;
 
-@Mapper(componentModel = "spring")
+@Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE, uses = DateMapper.class)
 public interface ChannelMapper {
     ChannelResponseDto toDto(Channel channel);
 

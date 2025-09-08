@@ -6,9 +6,9 @@ spring:
     name: worch
 
   datasource:
-    url: ${SPRING_DATASOURCE_URL}
-    username: ${SPRING_DATASOURCE_USERNAME}
-    password: ${SPRING_DATASOURCE_PASSWORD}
+    url: jdbc:postgresql://localhost:5432/worch_db
+    username: test
+    password: test
     driver-class-name: org.postgresql.Driver
     hikari:
       maximum-pool-size: 10
@@ -19,7 +19,7 @@ spring:
 
   jpa:
     hibernate:
-      ddl-auto: validate
+      ddl-auto: update
     show-sql: true
     properties:
       hibernate:
@@ -35,11 +35,11 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          issuer-uri: http://keycloak:8080/realms/Auth
+          issuer-uri: http://localhost:9090/realms/Auth
       client:
         provider:
           keycloak:
-            issuer-uri: http://keycloak:8080/realms/Auth
+            issuer-uri: http://localhost:9090/realms/Auth
             user-name-attribute: preferred_username
         registration:
           keycloak:
@@ -49,6 +49,3 @@ spring:
 
 server:
   port: 8080
-
-
-
